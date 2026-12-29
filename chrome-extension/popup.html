@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>訂閱管家</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header class="head">
+    <h1>訂閱管家</h1>
+    <div class="conn" id="connStatus">檢查連接狀態…</div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn accent" id="connectBtn" type="button">連接 Gmail</button>
+    <button class="btn" id="rescanBtn" type="button">↻ 重新掃描</button>
+    <button class="btn primary" id="batchBtn" type="button">全部取消已選</button>
+    <button class="btn" id="optionsBtn" type="button">設定</button>
+  </div>
+
+  <div class="progress-line" id="progressLine"></div>
+  <main class="list" id="list" aria-label="廣告寄件者清單"></main>
+
+  <footer class="foot">
+    「已送出」即係取消請求已交到寄件者手上，要等佢哋處理，唔係即時保證停寄。
+    取消廣告 email 唔會影響帳戶、訂單嗰啲重要通知。
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="senders.js"></script>
+  <script src="lib.js"></script>
+  <script src="gmail.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

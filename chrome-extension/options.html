@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>訂閱管家 — 設定</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+<div class="wrap">
+  <h1>訂閱管家設定</h1>
+  <p class="sub">一次性設定，約 5 分鐘。做完之後，喺 plugin 入面撳「一鍵取消」就得，唔使再入任何指令。</p>
+
+  <section class="card">
+    <label for="clientId">Google OAuth Client ID</label>
+    <input id="clientId" type="text" placeholder="例如：123456789012-abcdefg.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+    <div class="hint">跟下面步驟喺 Google Cloud Console 攞，貼入嚟儲存。只會存喺你部電腦嘅 Chrome 入面。</div>
+    <div style="margin-top:12px">
+      <button class="btn accent" id="saveBtn" type="button">儲存 Client ID</button>
+      <span class="saved" id="savedMsg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <label>你嘅 Redirect URI（設定 Google 嗰陣要貼呢串）</label>
+    <div class="redirect">
+      <code id="redirectUri">…</code>
+      <button class="btn" id="copyRedirectBtn" type="button">複製</button>
+    </div>
+    <div class="hint">呢串同 plugin 安裝位置綁定。如果你之後搬咗 plugin 資料夾去第度，呢串會變，要去 Google 度更新返。</div>
+  </section>
+
+  <h2>點解要自己攞 Client ID？</h2>
+  <p>讀 Gmail 係敏感權限，Google 唔俾 plugin 預先夾帶一個「已授權」嘅身份俾所有人用——咁做等於任何人裝咗都可以讀你 email。所以要你用自己 Google 帳戶開一個專屬 Client ID，授權只屬於你，唔經任何伺服器。呢步係 Google 嘅規矩，冇得繞過，但只做一次。</p>
+
+  <h2>一次性設定步驟</h2>
+  <ol class="steps">
+    <li>開 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>，用你 Gmail 嗰個帳戶登入。頂部揀「Select a project」→「New Project」，名隨意（例如 <b>subscription-manager</b>）→「Create」，等佢建好再揀返呢個 project。</li>
+    <li>左邊選單「APIs &amp; Services」→「Library」，搜尋 <b>Gmail API</b>，撳入去 →「Enable」。</li>
+    <li>「APIs &amp; Services」→「OAuth consent screen」：User Type 揀 <b>External</b> →「Create」。App name 填「訂閱管家」，support email 同 developer email 填你自己 → 一路「Save and Continue」去到最後。喺「Test users」嗰步撳「Add users」，加返你自己嘅 Gmail 地址（唔加會登入唔到）。</li>
+    <li>「APIs &amp; Services」→「Credentials」→「Create credentials」→「OAuth client ID」。Application type 揀 <b>Web application</b>，名隨意。喺「Authorized redirect URIs」撳「Add URI」，貼上面嗰串 Redirect URI →「Create」。</li>
+    <li>彈出嚟嘅視窗會俾你 <b>Client ID</b>（唔使理 Client secret，呢度唔用）。複製佢，貼返上面個格 →「儲存 Client ID」。</li>
+    <li>撳 Chrome 工具列嘅訂閱管家圖示 →「連接 Gmail」→ 揀你帳戶。Google 會話個 app 未驗證（因為係你自己開俾自己用），撳「Advanced」→「Go to 訂閱管家 (unsafe)」→ 允許權限。之後就一鍵取消得。</li>
+  </ol>
+
+  <div class="warn">
+    <b>私隱：</b>所有嘢喺你部電腦本機做，冇伺服器。Plugin 只會讀寄件者同 List-Unsubscribe 取消連結嗰啲 email header，唔會讀信件內容；需要嗰陣先會用你 Gmail 寄一封 unsubscribe 電郵。權限只有「讀取」同「寄出」，冇刪除／修改你郵件嘅權限。想撤銷隨時去
+    <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 帳戶權限頁</a> 移除。
+  </div>
+
+  <h2>常見問題</h2>
+  <ol class="steps">
+    <li><b>redirect_uri_mismatch</b>：Google 度填嘅 Redirect URI 同上面嗰串唔完全一致（多咗空格／斜線），或者你搬過 plugin 資料夾。複製上面嗰串去 Credentials 度更新。</li>
+    <li><b>access_denied／app 仲喺測試模式</b>：你嘅 Gmail 未加做 Test user。返去 OAuth consent screen 加返。</li>
+    <li><b>撳完取消仲收到</b>：寄件者處理需時（通常幾日），亦有啲寄件者唔理 unsubscribe。Plugin 顯示「已送出」只代表請求已交出，唔係保證。</li>
+  </ol>
+</div>
+<script src="options.js"></script>
+</body>
+</html>
